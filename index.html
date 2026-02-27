@@ -1,144 +1,1537 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEON BREW | Coffee & Vibes</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .text-gradient { background: linear-gradient(to right, #fbbf24, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .bento-card { transition: all 0.3s ease; }
-        .bento-card:hover { transform: translateY(-5px); border-color: #fbbf24; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON BREW — Not Just Coffee.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+:root {
+  --bg: #06060f;
+  --surface: #0c0c1a;
+  --surface2: #111124;
+  --border: rgba(255,255,255,0.06);
+  --border-bright: rgba(255,255,255,0.12);
+  --amber: #f5a623;
+  --amber-dark: #c4811a;
+  --pink: #ff2d78;
+  --cyan: #00f5d4;
+  --purple: #a855f7;
+  --green: #22c55e;
+  --white: #f0f0f8;
+  --gray: #64748b;
+  --gray2: #94a3b8;
+  --font-d: 'Bebas Neue', sans-serif;
+  --font-b: 'Syne', sans-serif;
+  --font-m: 'Space Mono', monospace;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --shadow: 0 25px 60px rgba(0,0,0,0.5);
+  --shadow-amber: 0 20px 60px rgba(245,166,35,0.2);
+  --shadow-pink: 0 20px 60px rgba(255,45,120,0.2);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--bg); color: var(--white); overflow-x: hidden; cursor: none; }
+
+/* ═══ NOISE LAYER ═══ */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025; mix-blend-mode: overlay;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--amber), var(--pink)); border-radius: 3px; }
+
+/* ═══ CURSOR ═══ */
+#cur, #cur-ring { position: fixed; pointer-events: none; z-index: 9999; border-radius: 50%; }
+#cur { width: 10px; height: 10px; background: var(--amber); top: 0; left: 0; mix-blend-mode: difference; transition: transform 0.15s ease; }
+#cur-ring { width: 38px; height: 38px; border: 1.5px solid rgba(245,166,35,0.4); top: 0; left: 0; transition: all 0.2s ease; }
+.is-hovered #cur { transform: scale(4); }
+.is-hovered #cur-ring { opacity: 0; transform: scale(0.3); }
+
+/* ═══ LOADER ═══ */
+#loader {
+  position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+#loader.out { opacity: 0; visibility: hidden; }
+.ld-logo { font-family: var(--font-d); font-size: 72px; letter-spacing: 0.05em; background: linear-gradient(135deg, var(--amber), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.ld-bar { width: 180px; height: 2px; background: var(--border-bright); border-radius: 2px; overflow: hidden; }
+.ld-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--pink)); animation: fill-bar 1.8s cubic-bezier(.4,0,.2,1) both; }
+@keyframes fill-bar { from { width: 0; } to { width: 100%; } }
+.ld-text { font-family: var(--font-m); font-size: 10px; letter-spacing: 0.3em; color: var(--gray); text-transform: uppercase; animation: blink 1s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ═══ UTILS ═══ */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.grad { background: linear-gradient(135deg, var(--amber), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.grad-c { background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.sec-pad { padding: 100px 28px; }
+.sec-label { font-family: var(--font-m); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.sec-label::before { content: ''; width: 36px; height: 1px; background: var(--amber); flex-shrink: 0; }
+.sec-title { font-family: var(--font-d); font-size: clamp(52px, 8vw, 96px); line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 16px; }
+.sec-sub { color: var(--gray2); font-size: 15px; line-height: 1.7; max-width: 520px; margin-bottom: 56px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-m); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.pill-amber { background: rgba(245,166,35,0.12); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+.pill-pink { background: rgba(255,45,120,0.1); color: var(--pink); border: 1px solid rgba(255,45,120,0.25); }
+.pill-cyan { background: rgba(0,245,212,0.08); color: var(--cyan); border: 1px solid rgba(0,245,212,0.2); }
+.pill-green { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+.pill-purple { background: rgba(168,85,247,0.1); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-m); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--radius-sm); padding: 15px 30px; cursor: none; text-decoration: none; border: none; transition: all 0.3s ease; }
+.btn-solid { background: linear-gradient(135deg, var(--amber), var(--pink)); color: #fff; box-shadow: var(--shadow-amber); }
+.btn-solid:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 24px 70px rgba(245,166,35,0.4); }
+.btn-outline { background: transparent; border: 1px solid var(--border-bright); color: var(--white); }
+.btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-3px); }
+.btn-wa { background: #25d366; color: #fff; }
+.btn-wa:hover { background: #128c4e; transform: translateY(-3px); box-shadow: 0 16px 40px rgba(37,211,102,0.35); }
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+#nav {
+  position: fixed; inset: 16px 16px auto; z-index: 100; border-radius: var(--radius-lg);
+  padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+#nav.solid { background: rgba(6,6,15,0.85); backdrop-filter: blur(24px); border: 1px solid var(--border-bright); box-shadow: 0 4px 40px rgba(0,0,0,0.4); }
+.nav-logo { font-family: var(--font-d); font-size: 30px; letter-spacing: 0.04em; background: linear-gradient(135deg, var(--amber), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a { font-family: var(--font-m); font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray2); text-decoration: none; transition: color 0.2s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--amber); transition: width 0.3s; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { display: flex; gap: 10px; align-items: center; }
+.hamburger { display: none; background: rgba(255,255,255,0.05); border: 1px solid var(--border-bright); color: var(--white); width: 38px; height: 38px; border-radius: 8px; align-items: center; justify-content: center; cursor: none; font-size: 14px; }
+@media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+/* ═══ MOBILE OVERLAY ═══ */
+#mob { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+#mob.open { display: flex; }
+#mob a { font-family: var(--font-d); font-size: 56px; color: var(--white); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+#mob a:hover { color: var(--amber); }
+.mob-close { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-bright); color: var(--white); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: none; }
+
+/* ═══════════════════════════════════════
+   HERO — VIDEO BACKGROUND
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh; position: relative; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 0 0 80px; overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-video-wrap video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-video-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(6,6,15,0.3) 0%,
+    rgba(6,6,15,0.1) 30%,
+    rgba(6,6,15,0.5) 60%,
+    rgba(6,6,15,0.98) 100%
+  );
+}
+/* fallback poster when video fails */
+.hero-video-wrap .fallback-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1800') center/cover no-repeat;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-tag { margin-bottom: 20px; }
+.hero-title { font-family: var(--font-d); font-size: clamp(72px, 13vw, 180px); line-height: 0.88; letter-spacing: 0.01em; margin-bottom: 28px; }
+.hero-title .stroke { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.2); }
+.hero-title .stroke .fill { color: transparent; -webkit-text-stroke: 0; background: linear-gradient(135deg, var(--amber), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-sub { max-width: 480px; color: rgba(240,240,248,0.7); font-size: 16px; line-height: 1.75; margin-bottom: 40px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+.hero-stats { display: flex; gap: 40px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+.hstat-n { font-family: var(--font-d); font-size: 52px; line-height: 1; }
+.hstat-n .hunit { font-size: 24px; }
+.hstat-l { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+/* Live badge */
+.hero-live {
+  position: absolute; top: 120px; right: 40px;
+  background: rgba(6,6,15,0.75); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px; z-index: 2;
+  animation: fadeDown 1s ease 1s both;
+}
+@keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+.live-pulse { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); animation: pulse-live 1.5s infinite; }
+@keyframes pulse-live { 0%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)} 70%{box-shadow:0 0 0 8px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+.live-text { font-family: var(--font-m); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+.live-text strong { display: block; color: var(--white); margin-bottom: 2px; }
+.live-text span { color: var(--gray); font-size: 9px; }
+/* Scroll indicator */
+.scroll-ind { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: float 2s ease infinite; }
+@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.scroll-ind span { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); }
+.scroll-ind i { color: var(--amber); font-size: 14px; }
+
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+.mq-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(245,166,35,0.02); }
+.mq-track { display: flex; width: max-content; animation: mq 25s linear infinite; }
+.mq-track span { font-family: var(--font-d); font-size: 13px; letter-spacing: 0.2em; padding: 14px 28px; white-space: nowrap; color: var(--gray); }
+.mq-track span.hl { color: var(--amber); }
+.mq-track span.dot { color: var(--pink); font-size: 8px; display: flex; align-items: center; }
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════
+   FEATURES BAR
+═══════════════════════════════════════ */
+#feats { padding: 80px 28px; }
+.feats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.feat-card {
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 22px;
+  background: var(--surface); position: relative; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.feat-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(245,166,35,0.04), transparent); opacity: 0; transition: opacity 0.3s; }
+.feat-card:hover { border-color: rgba(245,166,35,0.3); transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.feat-card:hover::before { opacity: 1; }
+.feat-icon { font-size: 32px; margin-bottom: 18px; display: block; }
+.feat-name { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+.feat-desc { font-size: 12px; color: var(--gray); line-height: 1.65; }
+
+/* ═══════════════════════════════════════
+   MENU SECTION
+═══════════════════════════════════════ */
+#menu { padding: 100px 0; }
+.menu-tabs-wrap { padding: 0 28px; margin-bottom: 40px; display: flex; gap: 8px; flex-wrap: wrap; }
+.mtab {
+  font-family: var(--font-m); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: transparent; color: var(--gray2); cursor: none; transition: all 0.25s;
+}
+.mtab:hover { color: var(--white); border-color: var(--border-bright); background: rgba(255,255,255,0.04); }
+.mtab.on { background: var(--amber); color: #000; border-color: var(--amber); box-shadow: 0 4px 20px rgba(245,166,35,0.3); }
+.mpanel { display: none; }
+.mpanel.on { display: block; }
+
+/* ═══ MENU CARD ═══ */
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 0 28px; }
+.mcard {
+  border-radius: var(--radius-lg); overflow: hidden; background: var(--surface);
+  border: 1px solid var(--border); transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; flex-direction: column; position: relative;
+}
+.mcard:hover { transform: translateY(-8px) scale(1.01); border-color: rgba(245,166,35,0.25); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,166,35,0.1); }
+/* Image area */
+.mcard-img { height: 220px; overflow: hidden; position: relative; flex-shrink: 0; }
+.mcard-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); filter: saturate(1.15) brightness(0.95); display: block; }
+.mcard:hover .mcard-img img { transform: scale(1.1); }
+.mcard-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,26,0.9) 0%, rgba(12,12,26,0.1) 50%, transparent 100%); }
+/* Badges in image */
+.mcard-badges { position: absolute; bottom: 14px; left: 14px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+.mbadge { font-family: var(--font-m); font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.mbadge-s { background: var(--amber); color: #000; }
+.mbadge-n { background: var(--cyan); color: #000; }
+.mbadge-h { background: var(--pink); color: #fff; }
+.mbadge-v { background: var(--purple); color: #fff; }
+.mbadge-l { background: rgba(255,255,255,0.15); color: var(--white); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); }
+/* Top right icon */
+.mcard-fav { position: absolute; top: 14px; right: 14px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,6,15,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: none; transition: all 0.2s; }
+.mcard-fav:hover { background: rgba(245,166,35,0.2); border-color: var(--amber); color: var(--amber); }
+/* Body */
+.mcard-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+.mcard-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.mtag { font-family: var(--font-m); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); border: 1px solid var(--border); padding: 3px 8px; border-radius: 4px; }
+.mcard-name { font-size: 20px; font-weight: 800; margin-bottom: 7px; line-height: 1.2; }
+.mcard-desc { font-size: 12px; color: var(--gray2); line-height: 1.7; flex: 1; margin-bottom: 18px; }
+.mcard-foot { display: flex; align-items: center; justify-content: space-between; }
+.mcard-price { font-family: var(--font-d); font-size: 28px; line-height: 1; color: var(--amber); }
+.mcard-actions { display: flex; gap: 8px; }
+.btn-add {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2);
+  color: var(--amber); font-size: 16px; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-add:hover { background: var(--amber); color: #000; transform: scale(1.15); border-color: var(--amber); box-shadow: 0 4px 20px rgba(245,166,35,0.35); }
+/* FEATURED card — bigger */
+.mcard.big { grid-column: span 2; }
+.mcard.big .mcard-img { height: 300px; }
+@media (max-width: 700px) { .mcard.big { grid-column: span 1; } .mcard.big .mcard-img { height: 220px; } }
+
+/* ═══════════════════════════════════════
+   PACKAGES
+═══════════════════════════════════════ */
+#pkgs { padding: 100px 28px; }
+.pkgs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; align-items: start; }
+.pkg {
+  border-radius: var(--radius-xl); border: 1px solid var(--border); background: var(--surface);
+  overflow: hidden; transition: all 0.4s ease; position: relative;
+}
+.pkg:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+/* Visual header strip */
+.pkg-strip { height: 180px; overflow: hidden; position: relative; }
+.pkg-strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.7); transition: transform 0.6s ease; }
+.pkg:hover .pkg-strip img { transform: scale(1.08); }
+.pkg-strip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, var(--surface) 100%); }
+.pkg-icon-over { position: absolute; bottom: 16px; left: 20px; z-index: 2; font-size: 36px; }
+.pkg-badge-over { position: absolute; top: 14px; right: 14px; z-index: 2; }
+/* Featured glow */
+.pkg.feat { border-color: rgba(245,166,35,0.4); background: linear-gradient(180deg, rgba(245,166,35,0.04) 0%, var(--surface) 100%); }
+.pkg.feat::before { content: '✦ MOST POPULAR ✦'; display: block; text-align: center; background: linear-gradient(135deg, var(--amber), var(--pink)); color: #000; font-family: var(--font-m); font-size: 8px; font-weight: 700; letter-spacing: 0.25em; padding: 7px; position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.pkg.feat .pkg-strip { margin-top: 28px; }
+.pkg-body { padding: 4px 26px 26px; }
+.pkg-name { font-family: var(--font-d); font-size: 40px; line-height: 1; margin-bottom: 6px; }
+.pkg-tagline { font-size: 13px; color: var(--gray2); line-height: 1.5; margin-bottom: 20px; }
+.pkg-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.pkg-price { font-family: var(--font-d); font-size: 56px; color: var(--amber); line-height: 1; }
+.pkg-price-meta { font-family: var(--font-m); font-size: 9px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5; }
+.pkg-saving { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+.pkg-div { height: 1px; background: var(--border); margin-bottom: 20px; }
+.pkg-items { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 24px; }
+.pkg-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--gray2); line-height: 1.4; }
+.pkg-item i { color: var(--amber); font-size: 11px; margin-top: 2px; flex-shrink: 0; width: 16px; }
+.pkg-item.no { opacity: 0.3; text-decoration: line-through; }
+.pkg-item.no i { color: var(--gray); }
+.pkg-btn { display: block; width: 100%; text-align: center; padding: 14px; border-radius: var(--radius-sm); font-family: var(--font-m); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: none; border: none; transition: all 0.3s ease; }
+.pkg-btn-ghost { background: transparent; border: 1px solid var(--border-bright); color: var(--white); }
+.pkg-btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+.pkg-btn-grad { background: linear-gradient(135deg, var(--amber), var(--pink)); color: #fff; box-shadow: var(--shadow-amber); }
+.pkg-btn-grad:hover { transform: translateY(-2px); box-shadow: 0 16px 50px rgba(245,166,35,0.4); }
+.pkg-btn-cyan { background: transparent; border: 1px solid rgba(0,245,212,0.3); color: var(--cyan); }
+.pkg-btn-cyan:hover { background: rgba(0,245,212,0.08); }
+.pkg-btn-pink { background: transparent; border: 1px solid rgba(255,45,120,0.3); color: var(--pink); }
+.pkg-btn-pink:hover { background: rgba(255,45,120,0.08); }
+
+/* ═══════════════════════════════════════
+   PROMOS
+═══════════════════════════════════════ */
+#promo { padding: 100px 28px; }
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.pc {
+  border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border);
+  transition: all 0.4s ease; position: relative; background: var(--surface);
+}
+.pc:hover { transform: translateY(-6px); }
+.pc-img { height: 140px; overflow: hidden; position: relative; }
+.pc-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.6); transition: transform 0.6s ease; }
+.pc:hover .pc-img img { transform: scale(1.07); filter: saturate(0.8) brightness(0.7); }
+.pc-img-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pc-discount { font-family: var(--font-d); font-size: 72px; line-height: 1; letter-spacing: 0.02em; opacity: 0.9; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.pc-body { padding: 20px 22px 22px; }
+.pc-title { font-size: 18px; font-weight: 800; margin-bottom: 7px; }
+.pc-desc { font-size: 12px; color: var(--gray2); line-height: 1.65; margin-bottom: 16px; }
+.pc-code { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12); padding: 9px 16px; border-radius: 8px; font-family: var(--font-m); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: none; transition: all 0.2s; margin-bottom: 10px; display: flex; width: fit-content; }
+.pc-code:hover { background: rgba(245,166,35,0.08); border-color: var(--amber); color: var(--amber); }
+.pc-exp { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+/* ═══════════════════════════════════════
+   GALLERY / VIBES
+═══════════════════════════════════════ */
+#vibes { padding: 100px 28px; }
+.vgrid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto; gap: 12px; }
+.vi { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); position: relative; cursor: none; }
+.vi img { width: 100%; height: 100%; object-fit: cover; display: block; transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94); filter: saturate(0.85); }
+.vi:hover img { transform: scale(1.07); filter: saturate(1.25) brightness(1.05); }
+.vi-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,6,15,0.85), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 16px; }
+.vi:hover .vi-ov { opacity: 1; }
+.vi-label { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); }
+/* Grid placement */
+.vi:nth-child(1) { grid-column: span 5; grid-row: span 2; min-height: 340px; }
+.vi:nth-child(2) { grid-column: span 4; min-height: 160px; }
+.vi:nth-child(3) { grid-column: span 3; min-height: 160px; }
+.vi:nth-child(4) { grid-column: span 4; min-height: 170px; }
+.vi:nth-child(5) { grid-column: span 3; grid-row: span 2; min-height: 340px; }
+.vi:nth-child(6) { grid-column: span 4; min-height: 160px; }
+.vi:nth-child(7) { grid-column: span 4; min-height: 160px; }
+.vi:nth-child(8) { grid-column: span 4; min-height: 160px; }
+.vi:nth-child(9) { grid-column: span 4; min-height: 160px; }
+@media (max-width: 768px) {
+  .vgrid { grid-template-columns: repeat(2, 1fr); }
+  .vi:nth-child(n) { grid-column: span 1; grid-row: span 1; min-height: 160px; }
+}
+
+/* ═══════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════ */
+#reviews { padding: 100px 28px; }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.rc {
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px;
+  background: var(--surface); transition: all 0.35s ease; position: relative; overflow: hidden;
+}
+.rc::before { content: '"'; font-family: var(--font-d); font-size: 120px; line-height: 1; position: absolute; top: -10px; right: 20px; color: rgba(245,166,35,0.06); pointer-events: none; }
+.rc:hover { border-color: rgba(245,166,35,0.2); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.rc-stars { color: var(--amber); font-size: 13px; letter-spacing: 3px; margin-bottom: 18px; }
+.rc-text { font-size: 14px; line-height: 1.75; color: var(--gray2); margin-bottom: 22px; }
+.rc-author { display: flex; align-items: center; gap: 14px; }
+.rc-av { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid var(--border-bright); }
+.rc-av img { width: 100%; height: 100%; object-fit: cover; }
+.rc-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.rc-handle { font-family: var(--font-m); font-size: 10px; color: var(--gray); }
+.rc-src { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); margin-top: 3px; }
+
+/* ═══════════════════════════════════════
+   FACILITIES
+═══════════════════════════════════════ */
+#fac { padding: 100px 28px; }
+.fac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.fc {
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px 18px;
+  text-align: center; background: var(--surface); transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.fc:hover { border-color: rgba(0,245,212,0.3); transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+.fc-icon { font-size: 34px; margin-bottom: 12px; display: block; }
+.fc-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.fc-sub { font-family: var(--font-m); font-size: 10px; color: var(--gray); letter-spacing: 0.08em; }
+
+/* ═══════════════════════════════════════
+   LOCATION
+═══════════════════════════════════════ */
+#loc { padding: 100px 28px; }
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 768px) { .loc-grid { grid-template-columns: 1fr; } }
+.loc-info { display: flex; flex-direction: column; gap: 14px; }
+.ld {
+  display: flex; align-items: flex-start; gap: 16px;
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px;
+  background: var(--surface); transition: all 0.3s;
+}
+.ld:hover { border-color: rgba(245,166,35,0.2); }
+.ld-ic { width: 42px; height: 42px; flex-shrink: 0; border-radius: var(--radius-sm); background: rgba(245,166,35,0.1); display: flex; align-items: center; justify-content: center; color: var(--amber); font-size: 16px; }
+.ld-lab { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 5px; }
+.ld-val { font-size: 14px; font-weight: 600; line-height: 1.6; }
+.map-box { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); height: 480px; filter: saturate(0.25) contrast(1.1) brightness(0.9); }
+.map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ═══════════════════════════════════════
+   CTA STRIP
+═══════════════════════════════════════ */
+#cta {
+  padding: 100px 28px; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(245,166,35,0.04) 0%, rgba(255,45,120,0.04) 100%);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+#cta::before { content: 'NEON BREW'; position: absolute; font-family: var(--font-d); font-size: 280px; color: rgba(255,255,255,0.012); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; letter-spacing: 0.1em; }
+.cta-t { font-family: var(--font-d); font-size: clamp(52px, 9vw, 110px); line-height: 0.9; margin-bottom: 24px; position: relative; z-index: 1; }
+.cta-sub { color: var(--gray2); font-size: 16px; max-width: 420px; margin: 0 auto 44px; line-height: 1.7; position: relative; z-index: 1; }
+.cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer { padding: 64px 28px 40px; border-top: 1px solid var(--border); }
+.ft { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+@media (max-width: 768px) { .ft { grid-template-columns: 1fr 1fr; gap: 36px; } }
+.ft-logo { font-family: var(--font-d); font-size: 44px; background: linear-gradient(135deg, var(--amber), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px; display: block; }
+.ft-desc { font-size: 13px; color: var(--gray); line-height: 1.75; max-width: 240px; margin-bottom: 22px; }
+.ft-social { display: flex; gap: 10px; }
+.ft-soc { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--gray); font-size: 14px; text-decoration: none; transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); cursor: none; }
+.ft-soc:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-3px) scale(1.1); }
+.ft-col-t { font-family: var(--font-m); font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray); margin-bottom: 18px; }
+.ft-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.ft-links a { font-size: 14px; color: var(--gray2); text-decoration: none; transition: color 0.2s; }
+.ft-links a:hover { color: var(--white); }
+.ft-bot { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+.ft-copy { font-family: var(--font-m); font-size: 10px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ═══ TOAST ═══ */
+#toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 300;
+  background: rgba(12,12,26,0.95); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-bright); border-radius: var(--radius-md);
+  padding: 14px 22px; font-family: var(--font-m); font-size: 11px; letter-spacing: 0.05em;
+  display: flex; align-items: center; gap: 12px;
+  transform: translateY(90px) scale(0.95); opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+#toast.show { transform: translateY(0) scale(1); opacity: 1; }
+#toast-icon { color: var(--amber); font-size: 18px; }
+
+/* ═══ FLOAT BTN ═══ */
+#fl {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  z-index: 150; opacity: 0; pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+#fl.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+.fl-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, var(--amber), var(--pink)); color: #fff;
+  padding: 14px 32px; border-radius: 999px; border: none; cursor: none;
+  font-family: var(--font-m); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; box-shadow: 0 8px 40px rgba(245,166,35,0.4);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.fl-btn:hover { transform: scale(1.06); box-shadow: 0 16px 60px rgba(245,166,35,0.55); }
+.cart-n { width: 20px; height: 20px; background: rgba(0,0,0,0.4); border-radius: 50%; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* ═══ SCROLL REVEAL ═══ */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.vis { opacity: 1; transform: translateY(0); }
+.rv.d1 { transition-delay: 0.1s; }
+.rv.d2 { transition-delay: 0.2s; }
+.rv.d3 { transition-delay: 0.3s; }
+.rv.d4 { transition-delay: 0.4s; }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+.hero-anim > * { animation: fadeUp 0.9s ease both; }
+.hero-anim > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-anim > *:nth-child(2) { animation-delay: 0.4s; }
+.hero-anim > *:nth-child(3) { animation-delay: 0.55s; }
+.hero-anim > *:nth-child(4) { animation-delay: 0.7s; }
+.hero-anim > *:nth-child(5) { animation-delay: 0.85s; }
+</style>
 </head>
 <body>
 
-    <nav class="fixed w-full z-50 top-4 px-4">
-        <div class="max-w-6xl mx-auto glass rounded-2xl px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-extrabold tracking-tighter text-gradient underline decoration-pink-500">NEON BREW.</div>
-            <div class="hidden md:flex space-x-8 font-medium text-sm">
-                <a href="#home" class="hover:text-amber-400 transition">Home</a>
-                <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
-                <a href="#find-us" class="hover:text-amber-400 transition">Find Us</a>
-            </div>
-            <a href="https://wa.me/yournumber" class="bg-amber-400 text-black px-5 py-2 rounded-xl text-sm font-bold hover:bg-white transition">Order Now</a>
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">NEON BREW</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-text">Brewing your vibes...</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- TOAST -->
+<div id="toast"><span id="toast-icon"><i class="fas fa-check-circle"></i></span><span id="toast-msg"></span></div>
+
+<!-- FLOAT ORDER BTN -->
+<div id="fl">
+  <a href="https://wa.me/6281234567890" class="fl-btn">
+    <i class="fab fa-whatsapp"></i>
+    <span>Order Sekarang</span>
+    <div class="cart-n" id="cartNum">0</div>
+  </a>
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mob">
+  <button class="mob-close" onclick="closeMob()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="closeMob()">Home</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#pkgs" onclick="closeMob()">Paket</a>
+  <a href="#promo" onclick="closeMob()">Promo</a>
+  <a href="#vibes" onclick="closeMob()">Vibes</a>
+  <a href="#loc" onclick="closeMob()">Lokasi</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">NEON BREW.</a>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#pkgs">Paket</a>
+    <a href="#promo">Promo</a>
+    <a href="#vibes">Vibes</a>
+    <a href="#loc">Lokasi</a>
+  </div>
+  <div class="nav-cta">
+    <a href="https://wa.me/6281234567890" class="btn btn-solid" style="padding:11px 22px;font-size:10px;"><i class="fab fa-whatsapp"></i> Order Now</a>
+    <button class="hamburger" onclick="openMob()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <!-- VIDEO BACKGROUND -->
+  <div class="hero-video-wrap">
+    <div class="fallback-bg"></div>
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1800">
+      <!-- Free stock coffee/cafe videos from Pexels CDN -->
+      <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
+      <source src="https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Live badge -->
+  <div class="hero-live">
+    <div class="live-pulse"></div>
+    <div class="live-text">
+      <strong>Open Now</strong>
+      <span>Tutup pukul 23.00 WIB</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="wrap hero-inner">
+    <div class="hero-anim">
+      <div class="hero-tag">
+        <span class="pill pill-amber"><i class="fas fa-star"></i> Est. 2026 · Jakarta Selatan · SCBD</span>
+      </div>
+      <h1 class="hero-title">
+        NOT<br>
+        <span class="stroke"><span class="fill">JUST</span> COF</span><br>
+        FEE.
+      </h1>
+      <p class="hero-sub">Tempat nge-chill, nugas, nongkrong, atau cuma cari konten. Kopi premium, WiFi ngebut, atmosphere yang ga norak.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-solid"><i class="fas fa-utensils"></i> Lihat Menu</a>
+        <a href="#pkgs" class="btn btn-outline"><i class="fas fa-box"></i> Pilih Paket</a>
+        <a href="https://wa.me/6281234567890" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hstat-n grad">4.9<span class="hunit" style="color:var(--amber)">★</span></div>
+          <div class="hstat-l">Google Rating</div>
         </div>
-    </nav>
-
-    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
-        <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <span class="bg-pink-500/20 text-pink-400 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Est. 2026 • SCBD</span>
-                <h1 class="text-6xl md:text-8xl font-extrabold leading-none tracking-tight">NOT JUST <br> <span class="text-gradient">COFFEE.</span></h1>
-                <p class="text-gray-400 text-lg max-w-md">Tempatnya Gen Z nge-chill, nugas, atau sekadar cari konten estetik. Kopi enak, Wi-Fi kenceng, playlist asik.</p>
-                <div class="flex space-x-4">
-                    <button class="bg-white text-black p-4 rounded-2xl font-bold flex items-center space-x-2">
-                        <span>Check Menu</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="relative">
-                <div class="absolute -inset-4 bg-gradient-to-r from-amber-500 to-pink-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1000" class="relative rounded-3xl object-cover h-[500px] w-full border border-white/10 shadow-2xl" alt="Cafe Interior">
-            </div>
+        <div>
+          <div class="hstat-n">50k<span class="hunit">+</span></div>
+          <div class="hstat-l">Pelanggan / Bulan</div>
         </div>
-    </section>
-
-    <section id="menu" class="py-24 px-6 max-w-6xl mx-auto">
-        <div class="flex justify-between items-end mb-12">
-            <div>
-                <h2 class="text-4xl font-extrabold">CRAVEABLES</h2>
-                <p class="text-gray-500">Menu pilihan paling hits minggu ini.</p>
-            </div>
-            <div class="text-amber-400 font-bold cursor-pointer">View All →</div>
+        <div>
+          <div class="hstat-n grad-c">40<span class="hunit">+</span></div>
+          <div class="hstat-l">Pilihan Menu</div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div class="md:col-span-2 bento-card glass p-6 rounded-3xl flex flex-col justify-between overflow-hidden relative group">
-                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" class="absolute right-[-20px] top-[-20px] w-48 h-48 rounded-full opacity-50 group-hover:rotate-12 transition-transform" alt="">
-                <div class="relative z-10">
-                    <span class="text-xs text-amber-400 font-bold mb-2 block tracking-widest uppercase">Best Seller</span>
-                    <h3 class="text-3xl font-bold">Dirty Latte</h3>
-                    <p class="text-gray-400 mt-2 max-w-[180px]">Double shot espresso with creamy secret milk.</p>
-                </div>
-                <div class="text-2xl font-bold mt-8">Rp 35k</div>
-            </div>
-
-            <div class="bento-card glass p-6 rounded-3xl">
-                <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-500 mb-4">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <h3 class="text-xl font-bold">Matcha <br>Cloud</h3>
-                <p class="text-2xl font-bold mt-4">Rp 38k</p>
-            </div>
-
-            <div class="bento-card glass p-6 rounded-3xl bg-amber-400 text-black">
-                <div class="w-12 h-12 bg-black/10 rounded-xl flex items-center justify-center text-black mb-4">
-                    <i class="fas fa-cookie"></i>
-                </div>
-                <h3 class="text-xl font-bold">Croffle <br>Original</h3>
-                <p class="text-2xl font-bold mt-4">Rp 25k</p>
-            </div>
-
-            <div class="bento-card glass p-6 rounded-3xl">
-                <h3 class="font-bold">Cold Brew</h3>
-                <p class="text-gray-400 text-sm mt-1">Strong & Smooth.</p>
-                <p class="font-bold mt-4">Rp 32k</p>
-            </div>
-            <div class="md:col-span-3 bento-card glass p-6 rounded-3xl flex items-center justify-between">
-                <div>
-                    <h3 class="text-2xl font-bold italic">PROMO MABAR!</h3>
-                    <p class="text-gray-400">Beli 4 Kopi diskon 20% buat kamu yang bawa circle.</p>
-                </div>
-                <button class="bg-white text-black px-6 py-3 rounded-2xl font-bold shadow-lg">Claim Now</button>
-            </div>
+        <div>
+          <div class="hstat-n">6</div>
+          <div class="hstat-l">Jenis Paket</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
 
-    <section id="find-us" class="py-24 px-6 max-w-6xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div class="glass p-8 rounded-[40px] space-y-6">
-                <h2 class="text-4xl font-extrabold leading-tight">LAGI DIMANA? <br><span class="text-gradient">SAMPERIN KITA.</span></h2>
-                <div class="space-y-4">
-                    <div class="flex items-start space-x-4">
-                        <i class="fas fa-map-marker-alt text-amber-400 mt-1"></i>
-                        <p class="text-gray-300">Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan (Samping Distrik 8)</p>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <i class="fas fa-clock text-amber-400"></i>
-                        <p class="text-gray-300">Everyday: 09:00 AM - 11:00 PM</p>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <i class="fab fa-instagram text-amber-400 text-xl"></i>
-                        <p class="text-gray-300">@neonbrew.jkt</p>
-                    </div>
-                </div>
-            </div>
-            <div class="h-[400px] rounded-[40px] overflow-hidden border border-white/10 grayscale">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273618177488!2d106.8052148!3d-6.2276329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30000001%3A0x62953835639f280e!2sSudirman%20Central%20Business%20District!5e0!3m2!1sen!2sid!4v1700000000000" 
-                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
-                </iframe>
-            </div>
+  <!-- Scroll indicator -->
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="hl">DIRTY LATTE</span><span class="dot">✦</span>
+    <span>MATCHA CLOUD</span><span class="dot">✦</span>
+    <span class="hl">COLD BREW OG</span><span class="dot">✦</span>
+    <span>CROFFLE ORIGINAL</span><span class="dot">✦</span>
+    <span class="hl">OKINAWA MILK TEA</span><span class="dot">✦</span>
+    <span>TARO VELVET</span><span class="dot">✦</span>
+    <span class="hl">PAKET MABAR</span><span class="dot">✦</span>
+    <span>FREE WIFI 100 MBPS</span><span class="dot">✦</span>
+    <span class="hl">BUKA 09.00 – 23.00</span><span class="dot">✦</span>
+    <span>SENOPATI JAKSEL</span><span class="dot">✦</span>
+    <span class="hl">TRUFFLE FRIES</span><span class="dot">✦</span>
+    <span>BIRTHDAY BASH PACKAGE</span><span class="dot">✦</span>
+    <!-- duplicate for loop -->
+    <span class="hl">DIRTY LATTE</span><span class="dot">✦</span>
+    <span>MATCHA CLOUD</span><span class="dot">✦</span>
+    <span class="hl">COLD BREW OG</span><span class="dot">✦</span>
+    <span>CROFFLE ORIGINAL</span><span class="dot">✦</span>
+    <span class="hl">OKINAWA MILK TEA</span><span class="dot">✦</span>
+    <span>TARO VELVET</span><span class="dot">✦</span>
+    <span class="hl">PAKET MABAR</span><span class="dot">✦</span>
+    <span>FREE WIFI 100 MBPS</span><span class="dot">✦</span>
+    <span class="hl">BUKA 09.00 – 23.00</span><span class="dot">✦</span>
+    <span>SENOPATI JAKSEL</span><span class="dot">✦</span>
+    <span class="hl">TRUFFLE FRIES</span><span class="dot">✦</span>
+    <span>BIRTHDAY BASH PACKAGE</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<section id="feats">
+  <div class="wrap">
+    <div class="feats-grid">
+      <div class="feat-card rv"><span class="feat-icon">⚡</span><div class="feat-name">WiFi 100 Mbps</div><div class="feat-desc">Nonstop browsing dan streaming. Kenceng kayak espresso shot pertama lo di pagi hari.</div></div>
+      <div class="feat-card rv d1"><span class="feat-icon">🎵</span><div class="feat-name">Curated Playlist</div><div class="feat-desc">Lo-fi, indie, R&B, hype. Playlist dikurasi tiap hari, gak pernah bosen.</div></div>
+      <div class="feat-card rv d2"><span class="feat-icon">📸</span><div class="feat-name">Content Creator Zone</div><div class="feat-desc">Ring light, tripod, dan aesthetic corner tersedia. Konten lo langsung naik kelas.</div></div>
+      <div class="feat-card rv d3"><span class="feat-icon">🔌</span><div class="feat-name">Charging Everywhere</div><div class="feat-desc">Stop kontak dan USB di tiap meja. Gak ada alasan lowbat pas lagi seru-serunya.</div></div>
+      <div class="feat-card rv"><span class="feat-icon">🛋️</span><div class="feat-name">Multi-Zone Seating</div><div class="feat-desc">Sofa santai, hustle desk, bar seat, hingga hidden corner. Pilih sesuai mood.</div></div>
+      <div class="feat-card rv d1"><span class="feat-icon">🕐</span><div class="feat-name">Open Setiap Hari</div><div class="feat-desc">09.00–23.00 weekday, 08.00–24.00 weekend. Always there when you need us.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section id="menu">
+  <div class="wrap" style="padding:0 0 40px;">
+    <div class="sec-label rv">Craveables</div>
+    <h2 class="sec-title rv d1">FULL <span class="grad">MENU</span></h2>
+    <p class="sec-sub rv d2">Semua dibuat fresh tiap hari. No shortcuts, full love.</p>
+  </div>
+
+  <div class="menu-tabs-wrap">
+    <button class="mtab on" onclick="setTab(this,'esp')">☕ Espresso Based</button>
+    <button class="mtab" onclick="setTab(this,'nonc')">🧋 Non Coffee</button>
+    <button class="mtab" onclick="setTab(this,'seas')">🌿 Seasonal</button>
+    <button class="mtab" onclick="setTab(this,'food')">🥐 Food</button>
+    <button class="mtab" onclick="setTab(this,'dess')">🍰 Desserts</button>
+    <button class="mtab" onclick="setTab(this,'bott')">🍼 Bottled</button>
+  </div>
+
+  <!-- ESPRESSO -->
+  <div id="tab-esp" class="mpanel on">
+    <div class="mgrid">
+      <div class="mcard big rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=1000" alt="Dirty Latte">
+          <div class="mcard-badges"><span class="mbadge mbadge-s">Best Seller</span><span class="mbadge mbadge-l">🔥 #1 Pick</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
         </div>
-    </section>
-
-    <footer class="py-12 border-t border-white/5 text-center">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-3xl font-extrabold text-gradient mb-4">NEON BREW.</div>
-            <div class="flex justify-center space-x-6 text-gray-500 mb-8">
-                <a href="#" class="hover:text-white transition">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition">Careers</a>
-                <a href="#" class="hover:text-white transition">Terms</a>
-            </div>
-            <p class="text-xs text-gray-600 uppercase tracking-[0.2em] font-medium">&copy; 2026 Crafted for the next gen.</p>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Espresso</span><span class="mtag">Secret Milk</span><span class="mtag">Signature</span></div>
+          <div class="mcard-name">Dirty Latte</div>
+          <div class="mcard-desc">Double shot espresso kami yang intense, ditumpuk di atas secret milk blend creamy kami. Kontras yang sempurna antara bitter dan sweet. Ini yang bikin orang balik lagi.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 35k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Dirty Latte',35000)"><i class="fas fa-plus"></i></button></div></div>
         </div>
-    </footer>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=600" alt="Black Sugar Latte">
+          <div class="mcard-badges"><span class="mbadge mbadge-h">Hot Pick</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Espresso</span><span class="mtag">Brown Sugar</span></div>
+          <div class="mcard-name">Black Sugar Latte</div>
+          <div class="mcard-desc">Karamel brown sugar homemade + double shot + fresh milk. Sweet, rich, dan eye-catching.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 38k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Black Sugar Latte',38000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=600" alt="Cold Brew">
+          <div class="mcard-badges"><span class="mbadge mbadge-l">18 Jam Brew</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Cold Brew</span><span class="mtag">Strong</span></div>
+          <div class="mcard-name">Cold Brew OG</div>
+          <div class="mcard-desc">Single origin, cold brewed 18 jam. Smooth, low acidity, pure punch of caffeine.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 32k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Cold Brew OG',32000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=600" alt="Americano">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Espresso</span><span class="mtag">Classic</span></div>
+          <div class="mcard-name">Iced Americano</div>
+          <div class="mcard-desc">Double shot, premium water, es batu kristal. Classic yang tidak pernah salah.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 28k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Iced Americano',28000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600" alt="Cappuccino">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Espresso</span><span class="mtag">Foam</span></div>
+          <div class="mcard-name">Cappuccino</div>
+          <div class="mcard-desc">Microfoam susu yang silky ketemu espresso perfect. Hot atau iced, sama-sama enak.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 33k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Cappuccino',33000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1583394293214-0b8e8d9b89f8?auto=format&fit=crop&q=80&w=600" alt="Caramel Macchiato">
+          <div class="mcard-badges"><span class="mbadge mbadge-n">New</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Espresso</span><span class="mtag">Caramel</span></div>
+          <div class="mcard-name">Caramel Macchiato</div>
+          <div class="mcard-desc">Vanilla milk, double shot, caramel premium drizzle. Aesthetic dan enak — combo yang langka.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 40k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Caramel Macchiato',40000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- NON COFFEE -->
+  <div id="tab-nonc" class="mpanel">
+    <div class="mgrid">
+      <div class="mcard big rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&q=80&w=1000" alt="Matcha Cloud">
+          <div class="mcard-badges"><span class="mbadge mbadge-s">Best Seller</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Ceremonial Matcha</span><span class="mtag">Milk Foam</span></div>
+          <div class="mcard-name">Matcha Cloud</div>
+          <div class="mcard-desc">Uji ceremonial grade matcha dengan cloud foam dari fresh milk yang silky. Setiap tegukan adalah combo bitter-sweet yang perfectly balanced.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 38k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Matcha Cloud',38000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=600" alt="Taro Latte">
+          <div class="mcard-badges"><span class="mbadge mbadge-h">Hot Pick</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Taro Premium</span><span class="mtag">Oat Milk</span></div>
+          <div class="mcard-name">Taro Velvet Latte</div>
+          <div class="mcard-desc">Ungu dan cantik. Taro real blend dengan oat milk premium. Seesmooth warnanya.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 40k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Taro Velvet Latte',40000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=600" alt="Okinawa Milk Tea">
+          <div class="mcard-badges"><span class="mbadge mbadge-n">New</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Black Tea</span><span class="mtag">Brown Sugar</span></div>
+          <div class="mcard-name">Okinawa Milk Tea</div>
+          <div class="mcard-desc">Black tea premium + roasted barley + fresh milk + brown sugar. Rasa Jepang di jantung Jaksel.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 42k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Okinawa Milk Tea',42000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=80&w=600" alt="Yakult Soda">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Fruity</span><span class="mtag">Probiotik</span></div>
+          <div class="mcard-name">Stroberi Yakult Soda</div>
+          <div class="mcard-desc">Strawberry segar, yakult, soda. Asem-asem seger yang bikin pengen nambah terus.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 32k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Stroberi Yakult Soda',32000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&q=80&w=600" alt="Avocado">
+          <div class="mcard-badges"><span class="mbadge mbadge-v">Vegan</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Alpukat</span><span class="mtag">Oat Milk</span></div>
+          <div class="mcard-name">Avo Oat Shake</div>
+          <div class="mcard-desc">Alpukat mentega lokal + oat milk + madu + es. Sehat dan enak itu bisa berdampingan.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 38k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Avo Oat Shake',38000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEASONAL -->
+  <div id="tab-seas" class="mpanel">
+    <div class="mgrid">
+      <div class="mcard big rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1525385444278-b7968a539b99?auto=format&fit=crop&q=80&w=1000" alt="Sakura">
+          <div class="mcard-badges"><span class="mbadge mbadge-l">Limited Edition</span><span class="mbadge mbadge-n">Seasonal</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Floral</span><span class="mtag">Espresso</span><span class="mtag">Tonic</span></div>
+          <div class="mcard-name">Sakura Espresso Tonic</div>
+          <div class="mcard-desc">Espresso shot mengambang di atas sakura syrup dan tonic water yang sparkling. Floral, refreshing, dan bikin foto langsung bagus. Tersedia bulan ini aja.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 45k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Sakura Espresso Tonic',45000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1510133768164-a8f7e4d4e3dc?auto=format&fit=crop&q=80&w=600" alt="Yuzu">
+          <div class="mcard-badges"><span class="mbadge mbadge-l">Limited</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Citrus</span><span class="mtag">Cold Brew</span></div>
+          <div class="mcard-name">Yuzu Cold Brew</div>
+          <div class="mcard-desc">Cold brew single origin + yuzu juice impor dari Jepang. Acidity yang menyenangkan banget.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 48k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Yuzu Cold Brew',48000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&q=80&w=600" alt="Rose Matcha">
+          <div class="mcard-badges"><span class="mbadge mbadge-l">Limited</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Floral</span><span class="mtag">Matcha</span></div>
+          <div class="mcard-name">Rose Matcha Latte</div>
+          <div class="mcard-desc">Matcha grade A + rose water + rose foam yang cantik. Literally bunga dalam gelas.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 52k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Rose Matcha Latte',52000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD -->
+  <div id="tab-food" class="mpanel">
+    <div class="mgrid">
+      <div class="mcard rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&q=80&w=600" alt="Croffle">
+          <div class="mcard-badges"><span class="mbadge mbadge-s">Best Seller</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Pastry</span><span class="mtag">Sweet</span></div>
+          <div class="mcard-name">Croffle Original</div>
+          <div class="mcard-desc">Croissant ketemu waffle. Renyah di luar, lembut di dalam. Perfect pair buat kopi apa aja.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 25k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Croffle Original',25000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard big rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1506280754576-f6fa8a873550?auto=format&fit=crop&q=80&w=1000" alt="Avo Toast">
+          <div class="mcard-badges"><span class="mbadge mbadge-v">Plant Based</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Toast</span><span class="mtag">Healthy-ish</span><span class="mtag">Brunch</span></div>
+          <div class="mcard-name">Avo Toast Deluxe</div>
+          <div class="mcard-desc">Sourdough lokal toasted, avocado smash berbumbu, poached egg, cherry tomato segar, microgreens, dan balsamic drizzle premium. Brunch terbaik di Jaksel.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 55k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Avo Toast Deluxe',55000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=600" alt="Truffle Fries">
+          <div class="mcard-badges"><span class="mbadge mbadge-h">Hot Pick</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Snack</span><span class="mtag">Savory</span></div>
+          <div class="mcard-name">Truffle Parmesan Fries</div>
+          <div class="mcard-desc">Kentang goreng premium + truffle oil Italia + parmesan shaved + aioli homemade. Literally ga bisa stop.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 48k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Truffle Parmesan Fries',48000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?auto=format&fit=crop&q=80&w=600" alt="Chicken Club">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Meal</span><span class="mtag">Filling</span></div>
+          <div class="mcard-name">Grilled Chicken Club</div>
+          <div class="mcard-desc">Ciabatta lokal, ayam grilled marinated, lettuce segar, tomat, cheddar, dan special sauce.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 65k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Grilled Chicken Club',65000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&q=80&w=600" alt="French Toast">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Breakfast</span><span class="mtag">Sweet</span></div>
+          <div class="mcard-name">Brioche French Toast</div>
+          <div class="mcard-desc">Brioche tebal custard-soaked, seared golden. Maple syrup dan fresh berry. Weekend vibes.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 58k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Brioche French Toast',58000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1548940740-204726a19be3?auto=format&fit=crop&q=80&w=600" alt="Nasi Goreng">
+          <div class="mcard-badges"><span class="mbadge mbadge-n">New</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Indonesian</span><span class="mtag">Hearty</span></div>
+          <div class="mcard-name">Nasi Goreng Truffle</div>
+          <div class="mcard-desc">Nasi goreng kampung upgrade — truffle oil, egg sunny side up, acar homemade. Level up.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 72k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Nasi Goreng Truffle',72000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div id="tab-dess" class="mpanel">
+    <div class="mgrid">
+      <div class="mcard big rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=80&w=1000" alt="Lava Cake">
+          <div class="mcard-badges"><span class="mbadge mbadge-s">Best Seller</span><span class="mbadge mbadge-h">Must Try</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Warm</span><span class="mtag">Dark Chocolate</span></div>
+          <div class="mcard-name">Lava Chocolate Cake</div>
+          <div class="mcard-desc">Molten lava cake dengan dark chocolate 70% yang mengalir pas dipotong. Disajikan hangat dengan vanilla bean ice cream dingin. Contrast-nya bikin speechless.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 55k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Lava Chocolate Cake',55000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=600" alt="Tiramisu">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Italian</span><span class="mtag">No Alcohol</span></div>
+          <div class="mcard-name">Tiramisu Jar</div>
+          <div class="mcard-desc">Mascarpone Italian, ladyfinger savoiardi, espresso kuat. Classic, no alcohol, no compromise.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 48k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Tiramisu Jar',48000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&q=80&w=600" alt="Cheesecake">
+          <div class="mcard-badges"><span class="mbadge mbadge-h">Hot Pick</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Creamy</span><span class="mtag">Basque</span></div>
+          <div class="mcard-name">Burnt Basque Cheesecake</div>
+          <div class="mcard-desc">Bagian luar yang caramelized dark, di dalam creamy yang meleleh. Teksturnya unexplainable.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 52k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Burnt Basque Cheesecake',52000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTLED -->
+  <div id="tab-bott" class="mpanel">
+    <div class="mgrid">
+      <div class="mcard rv">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1498579809087-ef1e558fd1da?auto=format&fit=crop&q=80&w=600" alt="Bottled Cold Brew">
+          <div class="mcard-badges"><span class="mbadge mbadge-n">Takeaway</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Cold Brew</span><span class="mtag">250ml</span></div>
+          <div class="mcard-name">Bottled Cold Brew</div>
+          <div class="mcard-desc">Cold brew 18 jam dalam botol kaca 250ml. Disimpan 3 hari di kulkas. Untuk teman pagi lo.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 45k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Bottled Cold Brew',45000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d1">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&q=80&w=600" alt="Matcha Bottle">
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Matcha</span><span class="mtag">500ml</span></div>
+          <div class="mcard-name">Matcha Milk Bottle</div>
+          <div class="mcard-desc">Matcha latte RTD 500ml. Teman kuliah, nugas, atau kerja dari pagi sampai siang.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 55k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Matcha Milk Bottle',55000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+      <div class="mcard rv d2">
+        <div class="mcard-img">
+          <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&q=80&w=600" alt="Infused">
+          <div class="mcard-badges"><span class="mbadge mbadge-v">Zero Kalori</span></div>
+          <button class="mcard-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="mtag">Infused Water</span><span class="mtag">Healthy</span></div>
+          <div class="mcard-name">Cucumber Lime Infused</div>
+          <div class="mcard-desc">Timun, jeruk nipis, mint, himalayan salt. Zero kalori, 100% refreshing. Strictly hydration.</div>
+          <div class="mcard-foot"><div class="mcard-price">Rp 28k</div><div class="mcard-actions"><button class="btn-add" onclick="addCart('Cucumber Lime Infused',28000)"><i class="fas fa-plus"></i></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section id="pkgs">
+  <div class="wrap">
+    <div class="sec-label rv">Special Bundles</div>
+    <h2 class="sec-title rv d1">PILIH <span class="grad-c">PAKET</span>MU</h2>
+    <p class="sec-sub rv d2">Solo, duo, squad, atau creator — semuanya ada. Hemat sampai Rp 150k.</p>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <div class="pkgs-grid">
+
+      <div class="pkg rv">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=80&w=600" alt="Solo">
+          <div class="pkg-icon-over">🎯</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">SOLO HUSTLE</div>
+          <div class="pkg-tagline">Buat yang datang sendiri, nugas serius, butuh teman minum.</div>
+          <div class="pkg-price-row"><div class="pkg-price">75k</div><div class="pkg-price-meta">per orang</div></div>
+          <div class="pkg-saving">✦ Hemat Rp 15k dari harga satuan</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Minuman pilihan (kopi/non-kopi)</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Snack (croffle atau cookies)</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Refill air mineral gratis</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> WiFi unlimited 4 jam</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Kursi priority hustle zone</li>
+            <li class="pkg-item no"><i class="fas fa-times"></i> Akses private room</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-ghost" onclick="addCart('Paket Solo Hustle',75000)">Pesan Paket Ini</button>
+        </div>
+      </div>
+
+      <div class="pkg feat rv d1">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=600" alt="Duo">
+          <div class="pkg-icon-over">💫</div>
+          <div class="pkg-badge-over"><span class="pill pill-amber">Most Popular</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">DUO VIBES</div>
+          <div class="pkg-tagline">Date, bestie, atau study partner. Paket paling banyak dipesan.</div>
+          <div class="pkg-price-row"><div class="pkg-price">130k</div><div class="pkg-price-meta">per 2 orang<br>Rp 65k / orang</div></div>
+          <div class="pkg-saving">✦ Hemat Rp 35k dari harga satuan</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 2 Minuman any menu</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Dessert sharing plate</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Snack sharing</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> WiFi unlimited 5 jam</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Refill teh/air unlimited</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Cozy corner seat priority</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-grad" onclick="addCart('Paket Duo Vibes',130000)">Pesan Paket Ini ✦</button>
+        </div>
+      </div>
+
+      <div class="pkg rv d2">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=600" alt="Squad">
+          <div class="pkg-icon-over">🔥</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">SQUAD MABAR</div>
+          <div class="pkg-tagline">Dateng rame-rame, makan bareng, chaos bareng.</div>
+          <div class="pkg-price-row"><div class="pkg-price">380k</div><div class="pkg-price-meta">per 5-6 orang<br>Rp 63k / orang</div></div>
+          <div class="pkg-saving">✦ Hemat Rp 80k dari harga satuan</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 6 Minuman any menu</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 2 Dessert sharing plates</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Truffle Fries Large</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Main course pilihan</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Refill unlimited 4 jam</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Free birthday decor (request)</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-ghost" onclick="addCart('Paket Squad Mabar',380000)">Pesan Paket Ini</button>
+        </div>
+      </div>
+
+      <div class="pkg rv">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1606791422814-b32c705e3e2f?auto=format&fit=crop&q=80&w=600" alt="Study">
+          <div class="pkg-icon-over">📚</div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">STUDY MARATHON</div>
+          <div class="pkg-tagline">Full day package. Dari pagi nugas sampai lupa makan.</div>
+          <div class="pkg-price-row"><div class="pkg-price">120k</div><div class="pkg-price-meta">per orang<br>full day (8 jam)</div></div>
+          <div class="pkg-saving">✦ Hemat Rp 30k dari harga satuan</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 2 Minuman (pagi & siang)</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Meal (pilihan food menu)</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Snack sore hari</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> WiFi dedicated 8 jam</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Kursi ergonomis hustle zone</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Locker mini untuk barang</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-ghost" onclick="addCart('Paket Study Marathon',120000)">Pesan Paket Ini</button>
+        </div>
+      </div>
+
+      <div class="pkg rv d1" style="border-color:rgba(255,45,120,0.3);">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&q=80&w=600" alt="Birthday">
+          <div class="pkg-icon-over">🎂</div>
+          <div class="pkg-badge-over"><span class="pill pill-pink">Reservasi H-3</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">BIRTHDAY BASH</div>
+          <div class="pkg-tagline">Rayain momen spesial dengan treatment yang se-spesial orangnya.</div>
+          <div class="pkg-price-row"><div class="pkg-price">550k</div><div class="pkg-price-meta">per 8-10 orang<br>Rp 55k / orang</div></div>
+          <div class="pkg-saving">✦ Hemat Rp 150k dari harga satuan</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 10 Minuman any menu</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Birthday cake custom</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 3 Dessert sharing plates</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Full snack platter</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Dekorasi balon & neon sign</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Polaroid gratis 10 lembar</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Private area eksklusif 3 jam</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-pink" onclick="addCart('Paket Birthday Bash',550000)">Reservasi Sekarang</button>
+        </div>
+      </div>
+
+      <div class="pkg rv d2" style="border-color:rgba(0,245,212,0.2);">
+        <div class="pkg-strip">
+          <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?auto=format&fit=crop&q=80&w=600" alt="Creator">
+          <div class="pkg-icon-over">📸</div>
+          <div class="pkg-badge-over"><span class="pill pill-cyan">For Creators</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">CREATOR MODE</div>
+          <div class="pkg-tagline">Lo dateng buat konten. Kami siapkan semua yang lo butuh.</div>
+          <div class="pkg-price-row"><div class="pkg-price">200k</div><div class="pkg-price-meta">per sesi<br>4 jam dedicated</div></div>
+          <div class="pkg-saving" style="color:var(--cyan);">✦ Exclusive untuk content creators</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-items">
+            <li class="pkg-item"><i class="fas fa-check"></i> 2 Minuman (dipilih untuk foto)</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> 1 Dessert plating aesthetic</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Akses aesthetic corner eksklusif</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Ring light & tripod tersedia</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> WiFi 200Mbps dedicated</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Reshuffle dekor sesuai request</li>
+            <li class="pkg-item"><i class="fas fa-check"></i> Tag & mention = diskon 20%</li>
+          </ul>
+          <button class="pkg-btn pkg-btn-cyan" onclick="addCart('Paket Creator Mode',200000)">Pesan Paket Ini</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMOS ═══ -->
+<section id="promo">
+  <div class="wrap">
+    <div class="sec-label rv">Deals & Offers</div>
+    <h2 class="sec-title rv d1">PROMO <span class="grad">AKTIF</span></h2>
+    <p class="sec-sub rv d2">Sayang banget kalau kelewatan. Klik kode untuk copy otomatis.</p>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <div class="promo-grid">
+      <div class="pc rv">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600" alt="Happy Hour">
+          <div class="pc-img-overlay"><div class="pc-discount grad">20%</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-title">Happy Hour Discount</div>
+          <div class="pc-desc">Semua minuman diskon 20% setiap weekday jam 14.00–16.00. Waktu kosong yang paling worth it.</div>
+          <div class="pc-code" onclick="copyCode('HAPPY20')"><i class="fas fa-tag" style="color:var(--amber)"></i> <span style="color:var(--amber)">HAPPY20</span> <i class="fas fa-copy" style="font-size:9px;opacity:0.4;"></i></div>
+          <div class="pc-exp">Senin – Jumat · Tidak berlaku weekend</div>
+        </div>
+      </div>
+      <div class="pc rv d1">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=600" alt="Buy 2 Get 1">
+          <div class="pc-img-overlay"><div class="pc-discount" style="color:var(--pink)">2+1</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-title">Beli 2 Gratis 1</div>
+          <div class="pc-desc">Beli 2 minuman espresso-based, gratis 1 minuman non-coffee pilihan. Min. 2 orang.</div>
+          <div class="pc-code" onclick="copyCode('MABAR2FOR3')"><i class="fas fa-tag" style="color:var(--pink)"></i> <span style="color:var(--pink)">MABAR2FOR3</span> <i class="fas fa-copy" style="font-size:9px;opacity:0.4;"></i></div>
+          <div class="pc-exp">Berlaku setiap hari · Min. 2 orang</div>
+        </div>
+      </div>
+      <div class="pc rv d2">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=80&w=600" alt="Follow">
+          <div class="pc-img-overlay"><div class="pc-discount" style="color:var(--cyan)">FREE</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-title">Follow & Free Drink</div>
+          <div class="pc-desc">Follow @neonbrew.jkt, screenshot, tunjukkan ke kasir. Langsung dapat 1 minuman small gratis!</div>
+          <div class="pc-code" onclick="copyCode('FOLLOWFREE')"><i class="fab fa-instagram" style="color:var(--cyan)"></i> <span style="color:var(--cyan)">FOLLOWFREE</span> <i class="fas fa-copy" style="font-size:9px;opacity:0.4;"></i></div>
+          <div class="pc-exp">1x per akun · Verifikasi di tempat</div>
+        </div>
+      </div>
+      <div class="pc rv d3">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=600" alt="Student">
+          <div class="pc-img-overlay"><div class="pc-discount" style="color:var(--purple)">-15k</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-title">Student Discount</div>
+          <div class="pc-desc">Tunjukkan kartu pelajar/mahasiswa aktif, dapatkan potongan Rp 15.000 dari total bill.</div>
+          <div class="pc-code" onclick="copyCode('PELAJAR15')"><i class="fas fa-graduation-cap" style="color:var(--purple)"></i> <span style="color:var(--purple)">PELAJAR15</span> <i class="fas fa-copy" style="font-size:9px;opacity:0.4;"></i></div>
+          <div class="pc-exp">Berlaku setiap hari · Wajib tunjukkan kartu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIBES GALLERY ═══ -->
+<section id="vibes">
+  <div class="wrap">
+    <div class="sec-label rv">Atmosphere</div>
+    <h2 class="sec-title rv d1">THE <span class="grad">VIBES</span></h2>
+    <p class="sec-sub rv d2">Tiap sudut dibuat untuk difoto, dirasain, dan diinget.</p>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <div class="vgrid rv">
+      <div class="vi"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=800" alt="Interior"><div class="vi-ov"><span class="vi-label">Interior Vibe</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600" alt="Coffee Art"><div class="vi-ov"><span class="vi-label">Latte Art</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=600" alt="Vibe"><div class="vi-ov"><span class="vi-label">Chill Corner</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=80&w=600" alt="Drinks"><div class="vi-ov"><span class="vi-label">Signature Drinks</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1606791422814-b32c705e3e2f?auto=format&fit=crop&q=80&w=600" alt="Workspace"><div class="vi-ov"><span class="vi-label">Hustle Zone</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=80&w=600" alt="Pastry"><div class="vi-ov"><span class="vi-label">Fresh Pastry</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&q=80&w=600" alt="Evening"><div class="vi-ov"><span class="vi-label">Night Mode</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&q=80&w=600" alt="Pour"><div class="vi-ov"><span class="vi-label">The Pour</span></div></div>
+      <div class="vi"><img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?auto=format&fit=crop&q=80&w=600" alt="Food"><div class="vi-ov"><span class="vi-label">Food Art</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="https://instagram.com/neonbrew.jkt" target="_blank" class="btn btn-outline"><i class="fab fa-instagram"></i> Follow @neonbrew.jkt</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-label rv">Social Proof</div>
+    <h2 class="sec-title rv d1">KATA <span class="grad">MEREKA</span></h2>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <div class="rgrid">
+      <div class="rc rv">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Gue udah ke banyak cafe di Jaksel tapi Neon Brew beda banget. Dirty Latte-nya literally best in class dan WiFi-nya kenceng banget buat kerja."</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=5" alt=""></div>
+          <div><div class="rc-name">Arifin Nugraha</div><div class="rc-handle">@arifin.design</div><div class="rc-src">Google Review ⭐</div></div>
+        </div>
+      </div>
+      <div class="rc rv d1">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Matcha Cloud-nya chef's kiss 🤌 Foto hasilnya estetik, rasanya enak, harganya masih oke. Wajib coba kalau lewat Senopati."</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=20" alt=""></div>
+          <div><div class="rc-name">Kiara Maharani</div><div class="rc-handle">@kiaracontent</div><div class="rc-src">Instagram Story 📱</div></div>
+        </div>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Paket Study Marathon worth it banget! Nugas dari pagi sampai sore, semua udah include. Paling recommended buat anak kuliahan."</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=33" alt=""></div>
+          <div><div class="rc-name">Bintang Rahardja</div><div class="rc-handle">@bintang.rhrj</div><div class="rc-src">TripAdvisor ⭐</div></div>
+        </div>
+      </div>
+      <div class="rc rv">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Neon Brew jadi second home gue. Tiap minggu pasti ke sini minimal 2x. Ambiancenya juara, playlist always on point."</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=47" alt=""></div>
+          <div><div class="rc-name">Jasmine Putri</div><div class="rc-handle">@jasminestyle_</div><div class="rc-src">Google Review ⭐</div></div>
+        </div>
+      </div>
+      <div class="rc rv d1">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Promo Follow & Free Drink beneran work! Langsung dapat minuman gratis. Okinawa Milk Tea-nya juga mantap banget."</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=60" alt=""></div>
+          <div><div class="rc-name">Dimas Setiawan</div><div class="rc-handle">@dimas.sw</div><div class="rc-src">Instagram 📱</div></div>
+        </div>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-text">"Paket Creator Mode for konten shoot hasilnya beyond ekspektasi. Ring light, tripod, corner estetik — semua ada. Worth every penny!"</div>
+        <div class="rc-author">
+          <div class="rc-av"><img src="https://i.pravatar.cc/80?img=12" alt=""></div>
+          <div><div class="rc-name">Nayla Firdaus</div><div class="rc-handle">@naylafirr</div><div class="rc-src">TikTok Review 🎵</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FACILITIES ═══ -->
+<section id="fac">
+  <div class="wrap">
+    <div class="sec-label rv">Amenities</div>
+    <h2 class="sec-title rv d1">FASILITAS <span class="grad-c">LENGKAP</span></h2>
+    <div class="fac-grid">
+      <div class="fc rv"><span class="fc-icon">📶</span><div class="fc-name">WiFi 100 Mbps</div><div class="fc-sub">Unlimited</div></div>
+      <div class="fc rv d1"><span class="fc-icon">🔌</span><div class="fc-name">Charging Port</div><div class="fc-sub">Setiap Meja</div></div>
+      <div class="fc rv d2"><span class="fc-icon">❄️</span><div class="fc-name">AC Sejuk</div><div class="fc-sub">Full Coverage</div></div>
+      <div class="fc rv d3"><span class="fc-icon">🎵</span><div class="fc-name">Curated Music</div><div class="fc-sub">Daily Update</div></div>
+      <div class="fc rv"><span class="fc-icon">📸</span><div class="fc-name">Creator Corner</div><div class="fc-sub">Ring Light & Tripod</div></div>
+      <div class="fc rv d1"><span class="fc-icon">🛋️</span><div class="fc-name">Multi Seating</div><div class="fc-sub">Sofa, Meja, Bar</div></div>
+      <div class="fc rv d2"><span class="fc-icon">🚿</span><div class="fc-name">Clean Restroom</div><div class="fc-sub">Full Maintained</div></div>
+      <div class="fc rv d3"><span class="fc-icon">🔒</span><div class="fc-name">CCTV 24/7</div><div class="fc-sub">Aman Terpantau</div></div>
+      <div class="fc rv"><span class="fc-icon">🅿️</span><div class="fc-name">Parkir Tersedia</div><div class="fc-sub">Motor & Mobil</div></div>
+      <div class="fc rv d1"><span class="fc-icon">♿</span><div class="fc-name">Aksesibel</div><div class="fc-sub">Ramp & Lift</div></div>
+      <div class="fc rv d2"><span class="fc-icon">📋</span><div class="fc-name">Digital Menu</div><div class="fc-sub">QR Code Ready</div></div>
+      <div class="fc rv d3"><span class="fc-icon">💳</span><div class="fc-name">All Payment</div><div class="fc-sub">Cash, QRIS, Kartu</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section id="loc">
+  <div class="wrap">
+    <div class="sec-label rv">Find Us</div>
+    <h2 class="sec-title rv d1">DIMANA <span class="grad">KAMI?</span></h2>
+    <div class="loc-grid">
+      <div class="loc-info">
+        <div class="ld rv"><div class="ld-ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="ld-lab">Alamat</div><div class="ld-val">Jl. Senopati No. 42, Kebayoran Baru<br>Jakarta Selatan (Samping Distrik 8)</div></div></div>
+        <div class="ld rv d1"><div class="ld-ic"><i class="fas fa-clock"></i></div><div><div class="ld-lab">Jam Operasional</div><div class="ld-val">Senin – Jumat: 09.00 – 23.00 WIB<br>Sabtu – Minggu: 08.00 – 24.00 WIB</div></div></div>
+        <div class="ld rv d2"><div class="ld-ic"><i class="fab fa-whatsapp"></i></div><div><div class="ld-lab">WhatsApp / Reservasi</div><div class="ld-val">+62 812-3456-7890<br><span style="font-size:12px;color:var(--gray)">Reservasi min. H-1</span></div></div></div>
+        <div class="ld rv d3"><div class="ld-ic"><i class="fab fa-instagram"></i></div><div><div class="ld-lab">Social Media</div><div class="ld-val">@neonbrew.jkt<br><span style="font-size:12px;color:var(--gray)">TikTok: @neonbrew.official</span></div></div></div>
+        <a href="https://goo.gl/maps" target="_blank" class="btn btn-solid" style="margin-top:8px;"><i class="fas fa-directions"></i> Buka di Google Maps</a>
+      </div>
+      <div class="map-box rv d1">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273618177488!2d106.8052148!3d-6.2276329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30000001%3A0x62953835639f280e!2sSudirman%20Central%20Business%20District!5e0!3m2!1sen!2sid!4v1700000000000" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <h2 class="cta-t">READY TO <br><span class="grad">BREW?</span></h2>
+  <p class="cta-sub">Jangan cuma scroll. Dateng, rasain sendiri, dan bikin hari lo lebih seru.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/6281234567890" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+    <a href="#pkgs" class="btn btn-outline">Pilih Paket</a>
+    <a href="#menu" class="btn btn-solid"><i class="fas fa-utensils"></i> Lihat Menu Lengkap</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <span class="ft-logo">NEON BREW.</span>
+        <p class="ft-desc">Bukan cuma cafe. Neon Brew adalah tempat di mana ide lahir, konten dibuat, dan kopi dinikmati sepenuh hati.</p>
+        <div class="ft-social">
+          <a href="#" class="ft-soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="ft-soc"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-col-t">Menu</div>
+        <ul class="ft-links">
+          <li><a href="#menu">Espresso Based</a></li>
+          <li><a href="#menu">Non Coffee</a></li>
+          <li><a href="#menu">Seasonal Special</a></li>
+          <li><a href="#menu">Food & Snacks</a></li>
+          <li><a href="#menu">Desserts & Bottled</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-t">Paket</div>
+        <ul class="ft-links">
+          <li><a href="#pkgs">Solo Hustle</a></li>
+          <li><a href="#pkgs">Duo Vibes</a></li>
+          <li><a href="#pkgs">Squad Mabar</a></li>
+          <li><a href="#pkgs">Study Marathon</a></li>
+          <li><a href="#pkgs">Birthday Bash</a></li>
+          <li><a href="#pkgs">Creator Mode</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-t">Info</div>
+        <ul class="ft-links">
+          <li><a href="#loc">Lokasi & Maps</a></li>
+          <li><a href="#promo">Promo Aktif</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2026 Neon Brew · Crafted for the next gen · Jakarta Selatan, Indonesia</div>
+      <div class="ft-copy">Made with ☕ and too much espresso</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* ─── CURSOR ─── */
+const cur = document.getElementById('cur');
+const curR = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+});
+function animCursor() {
+  rx += (mx - rx - 19) * 0.15;
+  ry += (my - ry - 19) * 0.15;
+  curR.style.transform = `translate(${rx}px, ${ry}px)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,.pkg-btn,.btn-add,.pc-code').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('is-hovered'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('is-hovered'));
+});
+
+/* ─── LOADER ─── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('out'), 1800);
+});
+
+/* ─── NAV ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 20);
+  document.getElementById('fl').classList.toggle('show', window.scrollY > 500);
+});
+
+/* ─── MOBILE ─── */
+function openMob() { document.getElementById('mob').classList.add('open'); }
+function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+/* ─── MENU TABS ─── */
+function setTab(btn, id) {
+  document.querySelectorAll('.mtab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.mpanel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tab-' + id).classList.add('on');
+  // re-observe new cards
+  document.querySelectorAll('#tab-' + id + ' .rv').forEach(el => {
+    if (!el.classList.contains('vis')) observer.observe(el);
+  });
+}
+
+/* ─── CART ─── */
+let count = 0;
+function addCart(name, price) {
+  count++;
+  document.getElementById('cartNum').textContent = count;
+  showToast('✦ ' + name + ' ditambahkan!');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ─── COPY CODE ─── */
+function copyCode(code) {
+  navigator.clipboard.writeText(code).then(() => showToast('✓ Kode "' + code + '" berhasil disalin!'));
+}
+
+/* ─── SCROLL REVEAL ─── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); observer.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
