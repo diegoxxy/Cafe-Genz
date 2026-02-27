@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON BREW | Coffee & Vibes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-gradient { background: linear-gradient(to right, #fbbf24, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bento-card { transition: all 0.3s ease; }
+        .bento-card:hover { transform: translateY(-5px); border-color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 top-4 px-4">
+        <div class="max-w-6xl mx-auto glass rounded-2xl px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter text-gradient underline decoration-pink-500">NEON BREW.</div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm">
+                <a href="#home" class="hover:text-amber-400 transition">Home</a>
+                <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
+                <a href="#find-us" class="hover:text-amber-400 transition">Find Us</a>
+            </div>
+            <a href="https://wa.me/yournumber" class="bg-amber-400 text-black px-5 py-2 rounded-xl text-sm font-bold hover:bg-white transition">Order Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="bg-pink-500/20 text-pink-400 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Est. 2026 • SCBD</span>
+                <h1 class="text-6xl md:text-8xl font-extrabold leading-none tracking-tight">NOT JUST <br> <span class="text-gradient">COFFEE.</span></h1>
+                <p class="text-gray-400 text-lg max-w-md">Tempatnya Gen Z nge-chill, nugas, atau sekadar cari konten estetik. Kopi enak, Wi-Fi kenceng, playlist asik.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-white text-black p-4 rounded-2xl font-bold flex items-center space-x-2">
+                        <span>Check Menu</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-to-r from-amber-500 to-pink-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1000" class="relative rounded-3xl object-cover h-[500px] w-full border border-white/10 shadow-2xl" alt="Cafe Interior">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-4xl font-extrabold">CRAVEABLES</h2>
+                <p class="text-gray-500">Menu pilihan paling hits minggu ini.</p>
+            </div>
+            <div class="text-amber-400 font-bold cursor-pointer">View All →</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="md:col-span-2 bento-card glass p-6 rounded-3xl flex flex-col justify-between overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" class="absolute right-[-20px] top-[-20px] w-48 h-48 rounded-full opacity-50 group-hover:rotate-12 transition-transform" alt="">
+                <div class="relative z-10">
+                    <span class="text-xs text-amber-400 font-bold mb-2 block tracking-widest uppercase">Best Seller</span>
+                    <h3 class="text-3xl font-bold">Dirty Latte</h3>
+                    <p class="text-gray-400 mt-2 max-w-[180px]">Double shot espresso with creamy secret milk.</p>
+                </div>
+                <div class="text-2xl font-bold mt-8">Rp 35k</div>
+            </div>
+
+            <div class="bento-card glass p-6 rounded-3xl">
+                <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-500 mb-4">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="text-xl font-bold">Matcha <br>Cloud</h3>
+                <p class="text-2xl font-bold mt-4">Rp 38k</p>
+            </div>
+
+            <div class="bento-card glass p-6 rounded-3xl bg-amber-400 text-black">
+                <div class="w-12 h-12 bg-black/10 rounded-xl flex items-center justify-center text-black mb-4">
+                    <i class="fas fa-cookie"></i>
+                </div>
+                <h3 class="text-xl font-bold">Croffle <br>Original</h3>
+                <p class="text-2xl font-bold mt-4">Rp 25k</p>
+            </div>
+
+            <div class="bento-card glass p-6 rounded-3xl">
+                <h3 class="font-bold">Cold Brew</h3>
+                <p class="text-gray-400 text-sm mt-1">Strong & Smooth.</p>
+                <p class="font-bold mt-4">Rp 32k</p>
+            </div>
+            <div class="md:col-span-3 bento-card glass p-6 rounded-3xl flex items-center justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold italic">PROMO MABAR!</h3>
+                    <p class="text-gray-400">Beli 4 Kopi diskon 20% buat kamu yang bawa circle.</p>
+                </div>
+                <button class="bg-white text-black px-6 py-3 rounded-2xl font-bold shadow-lg">Claim Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="find-us" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="glass p-8 rounded-[40px] space-y-6">
+                <h2 class="text-4xl font-extrabold leading-tight">LAGI DIMANA? <br><span class="text-gradient">SAMPERIN KITA.</span></h2>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-map-marker-alt text-amber-400 mt-1"></i>
+                        <p class="text-gray-300">Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan (Samping Distrik 8)</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-clock text-amber-400"></i>
+                        <p class="text-gray-300">Everyday: 09:00 AM - 11:00 PM</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fab fa-instagram text-amber-400 text-xl"></i>
+                        <p class="text-gray-300">@neonbrew.jkt</p>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[400px] rounded-[40px] overflow-hidden border border-white/10 grayscale">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273618177488!2d106.8052148!3d-6.2276329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30000001%3A0x62953835639f280e!2sSudirman%20Central%20Business%20District!5e0!3m2!1sen!2sid!4v1700000000000" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-3xl font-extrabold text-gradient mb-4">NEON BREW.</div>
+            <div class="flex justify-center space-x-6 text-gray-500 mb-8">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Careers</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+            </div>
+            <p class="text-xs text-gray-600 uppercase tracking-[0.2em] font-medium">&copy; 2026 Crafted for the next gen.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
